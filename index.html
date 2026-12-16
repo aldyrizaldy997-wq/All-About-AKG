@@ -116,10 +116,12 @@
 </section>
 </main></div>
 <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this)closeAdmin()"><div class="admin-modal">
-<h2>Admin · Upload Workbook Update</h2><p>Masuk sebagai admin untuk mengganti sumber data dashboard dengan file Excel terbaru. File harus memiliki sheet wajib yang sama.</p>
-<label for="adminPassword">Admin Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Masukkan password admin">
+<h2>Admin · Upload Workbook Update</h2><p>Login dengan akun admin Supabase, lalu pilih file Excel terbaru. Sheet wajib harus sama dengan workbook sebelumnya.</p>
+<label for="adminEmail">Email Supabase</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Masukkan email admin">
+<label for="adminPassword">Password Supabase</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Masukkan password Supabase">
+<div class="admin-actions"><button class="admin-secondary" id="loginBtn" onclick="signInAndLoad()">Login Supabase</button></div>
 <label for="workbookFile">Excel Update (.xlsx)</label><input id="workbookFile" type="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-<div class="admin-status" id="adminStatus">File Excel akan menjadi sumber data baru setelah validasi berhasil.</div>
+<div class="admin-status" id="adminStatus">Login admin terlebih dahulu sebelum upload.</div>
 <div class="admin-actions"><button class="admin-secondary" onclick="closeAdmin()">Batal</button><button class="admin-primary" id="uploadBtn" onclick="uploadWorkbook()">Verify & Upload</button></div>
 </div></div>
 <script>
@@ -153,7 +155,7 @@ document.getElementById('regionTableTwo').innerHTML=`<thead><tr><th>DSA</th><th>
 const mix=d[c.chart4]||d.products||[];chart('regionChartFour','bar',mix.slice(0,7).map(x=>x.label),mix.slice(0,7).map(x=>x.value),{horizontal:true,colors:'#8a58c8'});
 }
 
-function openAdmin(){document.getElementById('adminModal').classList.add('show');document.getElementById('adminStatus').textContent=sbSession?'Sudah login. Pilih workbook untuk upload.':'Login dengan akun Supabase terlebih dahulu.';}
+function openAdmin(){document.getElementById('adminModal').classList.add('show');document.getElementById('adminStatus').textContent=sbSession?(sbSession.user?.app_metadata?.role==='admin'?'Sudah login sebagai admin. Pilih workbook untuk upload.':'Akun yang login belum memiliki role admin.'):'Login dengan email dan password Supabase terlebih dahulu.';}
 function closeAdmin(){document.getElementById('adminModal').classList.remove('show');}
 
 
@@ -335,7 +337,8 @@ async function signInAndLoad(){
   const {data,error}=await sb.auth.signInWithPassword({email,password});
   if(error){status.textContent='Login gagal: '+error.message;return;}
   sbSession=data.session;
-  status.textContent='Login berhasil. Memuat data dashboard…';
+  if(sbSession.user?.app_metadata?.role!=='admin'){status.textContent='Login berhasil, tetapi akun ini belum memiliki role admin.';return;}
+  status.textContent='Login berhasil sebagai admin. Memuat data dashboard…';
   try{await loadSnapshots();status.textContent='Berhasil login. Data dashboard sudah dimuat.';}
   catch(e){status.textContent='Login berhasil, tetapi data gagal dimuat: '+e.message;}
 }
