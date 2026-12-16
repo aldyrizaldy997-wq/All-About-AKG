@@ -197,7 +197,16 @@ let sbSession = null, activePeriodLabel = '1–15 December 2026', previousPeriod
 function sheetArray(book, name) {
   const sh = book.Sheets[name];
   if (!sh) throw new Error('Sheet wajib tidak ditemukan: ' + name);
-  return XLSX.utils.sheet_to_json(sh, {header:1, defval:null, raw:true, range:'A1'});
+  // Normalize every worksheet to absolute A1-based row/column indexes.
+  // Some workbook sheets (notably DASHBOARD DATA) have a used range starting
+  // at B3, so relying on !ref's top-left silently shifts all row/column reads.
+  const used = sh['!ref'] ? XLSX.utils.decode_range(sh['!ref']) : {e:{r:0,c:0}};
+  return XLSX.utils.sheet_to_json(sh, {
+    header: 1,
+    defval: null,
+    raw: true,
+    range: { s: { r: 0, c: 0 }, e: used.e }
+  });
 }
 function norm(v){ return String(v ?? '').trim().toLowerCase().replace(/\s+/g,' '); }
 function num(v){ const n=Number(v); return Number.isFinite(n)?n:0; }
