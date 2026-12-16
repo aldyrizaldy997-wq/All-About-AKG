@@ -48,13 +48,14 @@
 @media(max-width:1100px){#zeroView .content{grid-template-columns:1fr}#zeroView .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#zeroView .content{display:block;overflow:visible}#zeroView .content>.card{margin-bottom:10px;min-height:210px}#zeroView .filters select,#zeroView .filters input{width:100%;min-width:0}#zeroView .filters{padding:10px}#zeroView .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>\n</head><body>
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>\n</head><body>
 <div class="app">
 <aside class="sidebar"><div class="brand">realme</div><div class="side-label">PERFORMANCE WORKSPACE</div>
 <nav class="nav"><button id="navNational" class="active" onclick="showNational()"><span class="ico">⌂</span>National Overview</button><button id="navZero" onclick="showNoSellout()"><span class="ico">◎</span>SA No Sell-Out</button></nav>
 <div class="side-label">REGIONAL DASHBOARDS</div><div class="region-nav" id="regionNav"></div><div class="side-foot">Dare to Leap.</div></aside>
 <main class="main">
-<header class="topbar"><div class="title-wrap"><div class="title-icon">▥</div><div><h1 id="pageTitle">National Sales Performance</h1><p id="pageSubtitle">Achievement Rate • 1–25 November 2026</p></div></div><div class="top-actions"><button class="admin-btn" onclick="openAdmin()">⚙ Admin / Upload Update</button><button class="back-btn" id="backBtn" style="display:none" onclick="showNational()">← National Overview</button><div class="period">NOVEMBER 2026 · MTD</div></div></header>
+<header class="topbar"><div class="title-wrap"><div class="title-icon">▥</div><div><h1 id="pageTitle">National Sales Performance</h1><p id="pageSubtitle">Achievement Rate • 1–25 November 2026</p></div></div><div class="top-actions"><button class="admin-btn" onclick="openAdmin()">⚙ Admin / Upload Update</button><button class="back-btn" id="backBtn" style="display:none" onclick="showNational()">← National Overview</button><div class="period" id="periodBadge">NOVEMBER 2026 · MTD</div></div></header>
 <section class="view active" id="nationalView">
 <div class="kpis">
 <div class="kpi blue"><div><div class="kpi-label">TOTAL SA</div><div class="kpi-value" id="nSA">668</div><small>SA in roster</small></div><div class="kpi-icon">♟</div></div>
@@ -168,7 +169,7 @@ let sbSession = null, activePeriodLabel = 'Preview data', previousPeriodLabel = 
 function sheetArray(book, name) {
   const sh = book.Sheets[name];
   if (!sh) throw new Error('Sheet wajib tidak ditemukan: ' + name);
-  return XLSX.utils.sheet_to_json(sh, {header:1, defval:null, raw:true});
+  return XLSX.utils.sheet_to_json(sh, {header:1, defval:null, raw:true, range:'A1'});
 }
 function norm(v){ return String(v ?? '').trim().toLowerCase().replace(/\s+/g,' '); }
 function num(v){ const n=Number(v); return Number.isFinite(n)?n:0; }
@@ -302,12 +303,20 @@ function aggregateWorkbook(book){
   // Both periods are retained inside each module payload; next upload rolls them forward.
   return {current,previous};
 }
+function updatePeriodBadge(label){
+  const el=document.getElementById('periodBadge');
+  if(!el)return;
+  const text=String(label||'').toUpperCase();
+  const month=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'].find(m=>text.includes(m));
+  const year=(text.match(/20\\d{2}/)||[])[0];
+  if(month)el.textContent=month+(year?' '+year:'')+' · MTD';
+}
 function applySnapshot(snapshot){
   if(!snapshot)return;
   DATA=snapshot.national||DATA;
   REGIONAL=snapshot.regional||REGIONAL;
   if(snapshot.zeroData) ZERO_DATA=snapshot.zeroData;
-  activePeriodLabel=snapshot.periodLabel||DATA.meta?.period||'Current period';
+  activePeriodLabel=snapshot.periodLabel||DATA.meta?.period||'Current period';updatePeriodBadge(activePeriodLabel);
   buildNav();nationalRender();initNoSellout();
   if(activeRegion&&REGIONAL[activeRegion])showRegion(activeRegion);
   const sub=document.getElementById('pageSubtitle');
@@ -323,7 +332,7 @@ async function loadSnapshots(){
     applySnapshot({...cur,zeroData:no?.payload?.current||cur.zeroData});
     previousPeriodLabel=prev.periodLabel||'Previous period';
   } else if(sales?.payload?.national){
-    DATA=sales.payload.national;REGIONAL=sales.payload.regional||REGIONAL;
+    DATA=sales.payload.national;REGIONAL=sales.payload.regional||REGIONAL;activePeriodLabel=DATA.meta?.period||activePeriodLabel;updatePeriodBadge(activePeriodLabel);
     if(no?.payload?.rows)ZERO_DATA=no.payload;
     buildNav();nationalRender();initNoSellout();
   }
@@ -363,7 +372,7 @@ async function uploadWorkbook(){
     const {error}=await sb.from('dashboard_snapshots').upsert(rows,{onConflict:'module_key'});
     if(error)throw error;
     DATA=pair.current.national;REGIONAL=pair.current.regional;ZERO_DATA=pair.current.zeroData;
-    activePeriodLabel=pair.current.periodLabel;previousPeriodLabel=pair.previous.periodLabel;
+    activePeriodLabel=pair.current.periodLabel;previousPeriodLabel=pair.previous.periodLabel;updatePeriodBadge(activePeriodLabel);
     buildNav();nationalRender();initNoSellout();
     status.textContent=`Upload berhasil. Periode aktif: ${pair.current.periodLabel}. Pembanding: ${pair.previous.periodLabel}.`;
   }catch(e){status.textContent='Upload gagal: '+(e.message||e);}
