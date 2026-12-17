@@ -100,17 +100,17 @@
     <div class="card"><div class="klabel">TOTAL SA IN ROSTER</div><div class="kvalue" id="totalSA">495</div><div class="kfoot">SA pada sheet SA REGULAR</div></div>
     <div class="card"><div class="klabel">SA NO SELL-OUT</div><div class="kvalue red" id="zeroSA">34</div><div class="kfoot">Actual (Unit) = 0</div></div>
     <div class="card"><div class="klabel">NO SELL-OUT RATE</div><div class="kvalue" id="rate">6.9%</div><div class="kfoot">Dari total SA roster</div></div>
-    <div class="card"><div class="klabel">ARM WITH NO SELL-OUT</div><div class="kvalue blue" id="armCount">8</div><div class="kfoot">ARM dengan minimal 1 SA no sell-out</div></div>
+    <div class="card"><div class="klabel">ARM WITH NO SELL-OUT</div><div class="kvalue blue" id="armCount">8</div><div class="kfoot">ARM Name dengan minimal 1 SA no sell-out</div></div>
   </section>
   <section class="content">
     <div class="card">
-      <div class="cardhead"><div><h2>No Sell-Out Distribution by ARM</h2><p>Klik nama ARM untuk menyaring daftar SA.</p></div><span class="badge" id="armTotalBadge">34 SA</span></div>
+      <div class="cardhead"><div><h2>No Sell-Out Distribution by ARM Name</h2><p>Klik nama ARM untuk menyaring daftar SA.</p></div><span class="badge" id="armTotalBadge">34 SA</span></div>
       <div class="arm-list" id="armList"></div>
     </div>
     <div class="card">
       <div class="cardhead"><div><h2>SA No Sell-Out Detail</h2><p>Daftar SA dengan Actual (Unit) sama dengan nol.</p></div><span class="badge" id="rowBadge">34 records</span></div>
-      <div class="tablewrap"><table><thead><tr><th>SA NAME</th><th>PERSONAL CODE</th><th>REGIONAL</th><th>ARM</th><th>STORE</th><th>ACTUAL</th></tr></thead><tbody id="detailBody"></tbody></table></div>
-      <div class="tablefoot"><span id="showing">Showing 34 of 34 SA</span><span>Sorted by ARM</span></div>
+      <div class="tablewrap"><table><thead><tr><th>SA NAME</th><th>PERSONAL CODE</th><th>REGIONAL</th><th>ARM NAME</th><th>STORE</th><th>ACTUAL</th></tr></thead><tbody id="detailBody"></tbody></table></div>
+      <div class="tablefoot"><span id="showing">Showing 34 of 34 SA</span><span>Sorted by ARM Name</span></div>
     </div>
   </section>
   <div class="note">Definisi: SA diambil dari roster <b>SA REGULAR</b> (baris dengan ID Account dan nama SA), lalu dikategorikan No Sell-Out jika kolom <b>Actual (Unit)</b> bernilai 0 atau kosong. Data No Sell-Out diperbarui dari workbook melalui Supabase saat admin mengunggah periode terbaru.</div>
@@ -511,6 +511,6 @@ function renderNoSellout(){
 }
 function zesc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 initNoSellout();
-function showNoSellout(){activeRegion=null;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('zeroView').classList.add('active');document.getElementById('navNational').classList.remove('active');document.getElementById('navZero').classList.add('active');document.querySelectorAll('.region-nav button').forEach(b=>b.classList.remove('active'));document.getElementById('pageTitle').textContent='SA No Sell-Out by ARM';document.getElementById('pageSubtitle').textContent='Monitoring Sales Advisor dengan Actual Sell-Out 0 unit';document.getElementById('backBtn').style.display='none';}
+function showNoSellout(){activeRegion=null;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('zeroView').classList.add('active');document.getElementById('navNational').classList.remove('active');document.getElementById('navZero').classList.add('active');document.querySelectorAll('.region-nav button').forEach(b=>b.classList.remove('active'));document.getElementById('pageTitle').textContent='SA No Sell-Out by ARM Name';document.getElementById('pageSubtitle').textContent='Monitoring Sales Advisor dengan Actual Sell-Out 0 unit';document.getElementById('backBtn').style.display='none';}
 initNoSellout();
 </script></body></html>
