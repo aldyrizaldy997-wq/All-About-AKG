@@ -392,6 +392,18 @@ async function signInAndLoad(){
   try{await loadSnapshots();status.textContent='Berhasil login. Data dashboard sudah dimuat.';}
   catch(e){status.textContent='Login berhasil, tetapi data gagal dimuat: '+e.message;}
 }
+
+function getPeriodFromFilename(filename){
+  const base=String(filename||'').replace(/\.xlsx$/i,'').trim().toUpperCase();
+  const match=base.match(/(\d{1,2})\s*[-–]\s*(\d{1,2})\s+([A-Z]+)\s+(20\d{2})/);
+  if(!match)return null;
+  const start=Number(match[1]), end=Number(match[2]);
+  const month=match[3], year=match[4];
+  const validMonths=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+  if(!validMonths.includes(month)||start<1||end<start||end>31)return null;
+  return `${start} - ${end} ${month} ${year}`;
+}
+
 async function uploadWorkbook(){
   const file=document.getElementById('workbookFile').files[0], status=document.getElementById('adminStatus'), btn=document.getElementById('uploadBtn');
   if(!file){status.textContent='Pilih file Excel .xlsx terlebih dahulu.';return;}
@@ -404,6 +416,12 @@ async function uploadWorkbook(){
   try{
     const buf=await file.arrayBuffer(), book=XLSX.read(buf,{type:'array',cellDates:true});
     const pair=aggregateWorkbook(book);
+    // Gunakan periode dari nama file jika format nama file dikenali.
+    const filenamePeriod=getPeriodFromFilename(file.name);
+    if(filenamePeriod){
+      pair.current.periodLabel=filenamePeriod;
+      if(pair.current.national?.meta)pair.current.national.meta.period=filenamePeriod;
+    }
     const salesPayload={current:{national:pair.current.national,regional:pair.current.regional,periodLabel:pair.current.periodLabel,periodKey:pair.current.periodKey},previous:{national:pair.previous.national,regional:pair.previous.regional,periodLabel:pair.previous.periodLabel,periodKey:pair.previous.periodKey}};
     const noPayload={current:pair.current.zeroData,previous:pair.previous.zeroData};
     const rows=[
@@ -414,6 +432,8 @@ async function uploadWorkbook(){
     if(error)throw error;
     DATA=pair.current.national;REGIONAL=pair.current.regional;ZERO_DATA=pair.current.zeroData;
     activePeriodLabel=pair.current.periodLabel;previousPeriodLabel=pair.previous.periodLabel;updatePeriodBadge(activePeriodLabel);
+    const subtitle=document.getElementById('pageSubtitle');
+    if(subtitle)subtitle.textContent='Achievement Rate • '+activePeriodLabel;
     buildNav();nationalRender();initNoSellout();
     status.textContent=`Upload berhasil. Periode aktif: ${pair.current.periodLabel}. Pembanding: ${pair.previous.periodLabel}.`;
   }catch(e){status.textContent='Upload gagal: '+(e.message||e);}
