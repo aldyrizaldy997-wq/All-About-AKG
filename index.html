@@ -238,7 +238,7 @@ function aggregateWorkbook(book){
   const dsaRows=dsa.slice(2).filter(r=>r && r[2] && r[4]);
   const roster=saRows.map(r=>({
     code:String(r[saHeader['personel code']]??r[2]).trim(), name:String(r[saHeader['sales advisor name']]??r[4]).trim(),
-    regional:String(r[saHeader['regional']]??r[15]??'').trim(), arm:String(r[saHeader['arm']]??r[17]??'').trim(),
+    regional:String(r[saHeader['regional']]??r[15]??'').trim(), arm:String(r[17]??'').trim(),
     storeCode:String(r[saHeader['store code']]??r[6]??'').trim(), store:String(r[saHeader['store name']]??r[7]??'').trim(),
     dealerCode:String(r[saHeader['dealer code']]??r[9]??'').trim(), storeType:String(r[saHeader['store type']]??r[10]??'').trim(),
     type:String(r[saHeader['personel type']]??r[3]??'').trim(), so:num(r[saHeader['actual (unit)']]??r[19]), target:num(r[saHeader['target']]??r[20])
