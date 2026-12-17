@@ -48,6 +48,13 @@
 @media(max-width:1100px){#zeroView .content{grid-template-columns:1fr}#zeroView .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){#zeroView .content{display:block;overflow:visible}#zeroView .content>.card{margin-bottom:10px;min-height:210px}#zeroView .filters select,#zeroView .filters input{width:100%;min-width:0}#zeroView .filters{padding:10px}#zeroView .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* Desktop: make the SA detail list expand like mobile, using page-level scroll */
+@media(min-width:761px){
+  #zeroView{overflow-y:auto;overflow-x:hidden;}
+  #zeroView .content{flex:0 0 auto;min-height:0;}
+  #zeroView .arm-list{overflow:visible;}
+  #zeroView .tablewrap{overflow-x:auto;overflow-y:visible;flex:none;max-height:none;}
+}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>\n</head><body>
 <div class="app">
