@@ -52,7 +52,7 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>\n</head><body>
 <div class="app">
 <aside class="sidebar"><div class="brand">realme</div><div class="side-label">PERFORMANCE WORKSPACE</div>
-<nav class="nav"><button id="navNational" class="active" onclick="showNational()"><span class="ico">⌂</span>National Overview</button><button id="navZero" onclick="showNoSellout()"><span class="ico">◎</span>SA No Sell-Out</button></nav>
+<nav class="nav"><button id="navNational" class="active" onclick="showNational()"><span class="ico">⌂</span>National Overview</button><button id="navZero" onclick="showNoSellout()"><span class="ico">◎</span>Achievement Rate Distribution</button></nav>
 <div class="side-label">REGIONAL DASHBOARDS</div><div class="region-nav" id="regionNav"></div><div class="side-foot">Dare to Leap.</div></aside>
 <main class="main">
 <header class="topbar"><div class="title-wrap"><div class="title-icon">▥</div><div><h1 id="pageTitle">National Sales Performance</h1><p id="pageSubtitle">Achievement Rate • 1–15 December 2026</p></div></div><div class="top-actions"><button class="admin-btn" onclick="openAdmin()">⚙ Admin / Upload Update</button><button class="back-btn" id="backBtn" style="display:none" onclick="showNational()">← National Overview</button><div class="period" id="periodBadge">DECEMBER 2026 · MTD</div></div></header>
@@ -92,28 +92,35 @@
 <section class="view" id="zeroView">
   <div class="filters">
     <select id="regionalFilter"><option value="">All Regional</option></select>
+    <select id="categoryFilter">
+      <option value="0%">0%</option>
+      <option value="1%–50%">1%–50%</option>
+      <option value="51%–80%">51%–80%</option>
+      <option value="81%–99%">81%–99%</option>
+      <option value="≥100%">≥100%</option>
+    </select>
     <select id="armFilter"><option value="">All ARM</option></select>
     <input id="search" type="search" placeholder="Cari nama SA, Personal Code, atau Store...">
     <button class="reset" id="reset">Reset Filter</button>
   </div>
   <section class="kpis">
-    <div class="card"><div class="klabel">TOTAL SA IN ROSTER</div><div class="kvalue" id="totalSA">495</div><div class="kfoot">SA pada sheet SA REGULAR</div></div>
-    <div class="card"><div class="klabel">SA NO SELL-OUT</div><div class="kvalue red" id="zeroSA">34</div><div class="kfoot">Actual (Unit) = 0</div></div>
-    <div class="card"><div class="klabel">NO SELL-OUT RATE</div><div class="kvalue" id="rate">6.9%</div><div class="kfoot">Dari total SA roster</div></div>
-    <div class="card"><div class="klabel">ARM WITH NO SELL-OUT</div><div class="kvalue blue" id="armCount">8</div><div class="kfoot">ARM Name dengan minimal 1 SA no sell-out</div></div>
+    <div class="card"><div class="klabel">TOTAL SA IN ROSTER</div><div class="kvalue" id="totalSA">—</div><div class="kfoot">SA pada sheet SA REGULAR</div></div>
+    <div class="card"><div class="klabel">SA IN SELECTED CATEGORY</div><div class="kvalue" id="zeroSA">—</div><div class="kfoot" id="categoryFoot">Achievement Rate</div></div>
+    <div class="card"><div class="klabel">CATEGORY CONTRIBUTION</div><div class="kvalue" id="rate">—</div><div class="kfoot">Dari total SA roster</div></div>
+    <div class="card"><div class="klabel">ARM IN VIEW</div><div class="kvalue blue" id="armCount">—</div><div class="kfoot">ARM Name dengan SA pada kategori terpilih</div></div>
   </section>
   <section class="content">
     <div class="card">
-      <div class="cardhead"><div><h2>No Sell-Out Distribution by ARM Name</h2><p>Klik nama ARM untuk menyaring daftar SA.</p></div><span class="badge" id="armTotalBadge">34 SA</span></div>
+      <div class="cardhead"><div><h2>Achievement Rate Distribution by ARM Name</h2><p>Pilih kategori, lalu klik nama ARM untuk melihat daftar SA.</p></div><span class="badge" id="armTotalBadge">— SA</span></div>
       <div class="arm-list" id="armList"></div>
     </div>
     <div class="card">
-      <div class="cardhead"><div><h2>SA No Sell-Out Detail</h2><p>Daftar SA dengan Actual (Unit) sama dengan nol.</p></div><span class="badge" id="rowBadge">34 records</span></div>
-      <div class="tablewrap"><table><thead><tr><th>SA NAME</th><th>PERSONAL CODE</th><th>REGIONAL</th><th>ARM NAME</th><th>STORE</th><th>ACTUAL</th></tr></thead><tbody id="detailBody"></tbody></table></div>
-      <div class="tablefoot"><span id="showing">Showing 34 of 34 SA</span><span>Sorted by ARM Name</span></div>
+      <div class="cardhead"><div><h2>SA Achievement Rate Detail</h2><p>Daftar SA sesuai kategori Achievement Rate yang dipilih.</p></div><span class="badge" id="rowBadge">— records</span></div>
+      <div class="tablewrap"><table><thead><tr><th>SA NAME</th><th>PERSONAL CODE</th><th>REGIONAL</th><th>ARM NAME</th><th>STORE</th><th>ACTUAL</th><th>TARGET</th><th>ACHIEVEMENT</th></tr></thead><tbody id="detailBody"></tbody></table></div>
+      <div class="tablefoot"><span id="showing">—</span><span>Sorted by ARM Name</span></div>
     </div>
   </section>
-  <div class="note">Definisi: SA diambil dari roster <b>SA REGULAR</b> (baris dengan ID Account dan nama SA), lalu dikategorikan No Sell-Out jika kolom <b>Actual (Unit)</b> bernilai 0 atau kosong. Data No Sell-Out diperbarui dari workbook melalui Supabase saat admin mengunggah periode terbaru.</div>
+  <div class="note">Achievement Rate dihitung dari Actual (Unit) ÷ Target pada roster <b>SA REGULAR</b>. Lima kategori mengikuti distribusi Achievement Rate pada dashboard utama. Pengelompokan ARM menggunakan nama dari <b>kolom R</b>.</div>
 </section>
 </main></div>
 <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this)closeAdmin()"><div class="admin-modal">
@@ -132,11 +139,11 @@ if(window.ChartDataLabels) Chart.register(ChartDataLabels);
 const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
 const pct=n=>`${Number(n||0).toFixed(1)}%`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function chart(id,type,labels,values,opts={}){if(charts[id])charts[id].destroy();const ctx=document.getElementById(id);if(!ctx)return;charts[id]=new Chart(ctx,{type,data:{labels,datasets:[{data:values,backgroundColor:opts.colors||['#1768c5','#69a9ef','#11a477','#f3a12b','#8a58c8','#d65a67','#48a7b8','#9ca3af'],borderWidth:0,borderRadius:type==='bar'?5:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:opts.horizontal?'y':'x',plugins:{legend:{display:type==='doughnut',position:'bottom',labels:{boxWidth:8,font:{size:9}}},tooltip:{enabled:true},datalabels:{display:type==='doughnut',formatter:(v)=>fmt(v),color:'#fff',font:{weight:'900',size:12},textStrokeColor:'#26364b',textStrokeWidth:2,clamp:true}},scales:type==='doughnut'?{}:{x:{grid:{display:false},ticks:{font:{size:9},maxRotation:0}},y:{beginAtZero:true,grid:{color:'#edf1f7'},ticks:{font:{size:9}}}}}});}
+function chart(id,type,labels,values,opts={}){if(charts[id])charts[id].destroy();const ctx=document.getElementById(id);if(!ctx)return;charts[id]=new Chart(ctx,{type,data:{labels,datasets:[{data:values,backgroundColor:opts.colors||['#1768c5','#69a9ef','#11a477','#f3a12b','#8a58c8','#d65a67','#48a7b8','#9ca3af'],borderWidth:0,borderRadius:type==='bar'?5:0,hoverOffset:5}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:opts.horizontal?'y':'x',plugins:{legend:{display:type==='doughnut',position:'bottom',labels:{boxWidth:8,font:{size:9}}},tooltip:{enabled:true},datalabels:{display:type==='doughnut'||!!opts.showContribution,formatter:(v,ctx)=>{if(opts.showContribution){const total=ctx.dataset.data.reduce((a,n)=>a+Number(n||0),0);return `${fmt(v)} (${total?(Number(v||0)/total*100).toFixed(1):'0.0'}%)`;}return fmt(v);},color:opts.showContribution?'#243247':'#fff',anchor:opts.showContribution?'end':'center',align:opts.showContribution?'end':'center',offset:opts.showContribution?4:0,font:{weight:'900',size:opts.showContribution?10:12},clamp:true}},scales:type==='doughnut'?{}:{x:{grid:{display:false},ticks:{font:{size:9},maxRotation:0}},y:{beginAtZero:true,grid:{color:'#edf1f7'},ticks:{font:{size:9}}}}}});}
 function buildNav(){const nav=document.getElementById('regionNav');nav.innerHTML=DATA.regions.map(r=>`<button data-region="${esc(r.region)}" onclick="showRegion('${esc(r.region).replace(/'/g,"\\'")}')">${esc(r.region)}</button>`).join('');document.getElementById('regionCards').innerHTML=DATA.regions.map(r=>`<button class="region-card" onclick="showRegion('${esc(r.region).replace(/'/g,"\\'")}')"><strong>${esc(r.region)}</strong><b>${pct(r.ar)}</b><small>${fmt((DATA.soPerformance.find(x=>x.region===r.region)||{}).mtd)} SA SO MTD · ${fmt(r.tradi)} SA</small></button>`).join('');}
 function nationalRender(){document.getElementById('nSA').textContent=fmt(DATA.kpi.totalSA);document.getElementById('nHead').textContent=fmt(DATA.kpi.headStore);document.getElementById('nAR').textContent=pct(DATA.kpi.achievement);document.getElementById('nSO').textContent=fmt(DATA.kpi.totalSOSA);
 const rows=DATA.regions.map(r=>{const so=DATA.soPerformance.find(x=>x.region===r.region)||{};return `<tr><td>${r.no}</td><td><b>${esc(r.region)}</b></td><td>${esc(r.rsm)}</td><td class="right">${fmt(r.tradi)}</td><td class="right">${fmt(r.target)}</td><td class="right">${fmt(so.mtd)}</td><td class="right">${fmt(so.lmtd)}</td><td class="right ${r.ar>=50?'good':'bad'}">${pct(r.ar)}</td></tr>`}).join('');document.getElementById('nationalTable').innerHTML=`<thead><tr><th>#</th><th>Region</th><th>RSM</th><th>SA</th><th>Target</th><th>SO MTD</th><th>SO LMTD</th><th>Achievement</th></tr></thead><tbody>${rows}</tbody>`;
-chart('nationalBar','bar',DATA.soPerformance.map(x=>x.region),DATA.soPerformance.map(x=>x.mtd),{horizontal:true,colors:'#2676d2'});renderAchievementTable();}
+chart('nationalBar','bar',DATA.soPerformance.map(x=>x.region),DATA.soPerformance.map(x=>x.mtd),{horizontal:true,colors:'#2676d2',showContribution:true});renderAchievementTable();}
 function renderAchievementTable(){
   const rows=(DATA.achievement||[]).map(x=>`<tr><td><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${x.color||'#789'};margin-right:7px"></span>${esc(x.label)}</td><td class="right"><b>${fmt(x.value)}</b></td><td class="right">${DATA.kpi.totalSA?((num(x.value)/num(DATA.kpi.totalSA))*100).toFixed(1)+'%':'—'}</td></tr>`).join('');
   const total=(DATA.achievement||[]).reduce((a,x)=>a+num(x.value),0);
@@ -468,49 +475,76 @@ const z$ = id => document.getElementById(id);
 const $ = id => document.getElementById(id);
 const zfmt = n => Number(n||0).toLocaleString('id-ID');
 let selectedNoSelloutArm = '';
+const achievementCategories=[
+  {label:'0%',test:p=>p===0},
+  {label:'1%–50%',test:p=>p>0&&p<=50},
+  {label:'51%–80%',test:p=>p>50&&p<=80},
+  {label:'81%–99%',test:p=>p>80&&p<100},
+  {label:'≥100%',test:p=>p>=100}
+];
+function achievementOf(x){return Number(x.target)>0?(Number(x.so||0)/Number(x.target))*100:0;}
+function selectedCategory(){return achievementCategories.find(x=>x.label===z$('categoryFilter').value)||achievementCategories[0];}
 function initNoSellout(){
-  const regSel=z$('regionalFilter'), armSel=z$('armFilter');
-  regSel.innerHTML='<option value="">All Regional</option>'; armSel.innerHTML='<option value="">All ARM</option>';
-  const regs=[...new Set(ZERO_DATA.rows.map(x=>x.regional).filter(Boolean))].sort();
-  const arms=[...new Set(ZERO_DATA.summary.map(x=>x.arm).filter(Boolean))].sort();
-  regs.forEach(v=>regSel.add(new Option(v,v))); arms.forEach(v=>armSel.add(new Option(v,v)));
+  const regSel=z$('regionalFilter'), armSel=z$('armFilter'), catSel=z$('categoryFilter');
+  regSel.innerHTML='<option value="">All Regional</option>';
+  armSel.innerHTML='<option value="">All ARM</option>';
+  const regs=[...new Set(ZERO_DATA.roster.map(x=>x.regional).filter(Boolean))].sort();
+  const arms=[...new Set(ZERO_DATA.roster.map(x=>x.arm).filter(Boolean))].sort();
+  regs.forEach(v=>regSel.add(new Option(v,v)));
+  arms.forEach(v=>armSel.add(new Option(v,v)));
+  catSel.value='0%';
   regSel.onchange=renderNoSellout;
-  armSel.onchange=()=>{selectedNoSelloutArm=armSel.value;renderNoSellout()};
+  catSel.onchange=()=>{armSel.value='';selectedNoSelloutArm='';renderNoSellout();};
+  armSel.onchange=()=>{selectedNoSelloutArm=armSel.value;renderNoSellout();};
   z$('search').oninput=renderNoSellout;
-  z$('reset').onclick=()=>{regSel.value='';armSel.value='';z$('search').value='';selectedNoSelloutArm='';renderNoSellout()};
+  z$('reset').onclick=()=>{regSel.value='';catSel.value='0%';armSel.value='';z$('search').value='';selectedNoSelloutArm='';renderNoSellout();};
   renderNoSellout();
 }
 function filteredNoSellout(){
  const reg=z$('regionalFilter').value, arm=z$('armFilter').value, q=z$('search').value.toLowerCase().trim();
- return ZERO_DATA.rows.filter(x=>(!reg||x.regional===reg)&&(!arm||x.arm===arm)&&(!q||[x.name,x.code,x.store,x.storeCode,x.arm,x.regional].join(' ').toLowerCase().includes(q)));
+ const category=selectedCategory();
+ return ZERO_DATA.roster.filter(x=>{
+   const rate=achievementOf(x);
+   return (!reg||x.regional===reg)&&(!arm||x.arm===arm)&&category.test(rate)&&
+     (!q||[x.name,x.code,x.store,x.storeCode,x.arm,x.regional].join(' ').toLowerCase().includes(q));
+ });
 }
 function renderNoSellout(){
- const rows=filteredNoSellout(), reg=z$('regionalFilter').value, q=z$('search').value.trim();
- const arm=z$('armFilter').value;
- const rosterFiltered=ZERO_DATA.roster.filter(x=>(!reg||x.regional===reg)&&(!arm||x.arm===arm));
- const totalRoster=rosterFiltered.length;
- const zero=rows.length;
- const denominator=totalRoster;
+ const rows=filteredNoSellout(), reg=z$('regionalFilter').value, arm=z$('armFilter').value;
+ const category=selectedCategory();
+ const rosterFiltered=ZERO_DATA.roster.filter(x=>!reg||x.regional===reg);
+ const totalRoster=rosterFiltered.length, count=rows.length;
+ const arms=[...new Set(rows.map(x=>x.arm||'UNMAPPED'))].sort((a,b)=>a.localeCompare(b));
  z$('totalSA').textContent=zfmt(totalRoster);
- z$('zeroSA').textContent=zfmt(zero);
- z$('rate').textContent=(denominator?zero/denominator*100:0).toFixed(1)+'%';
- const visibleArms=ZERO_DATA.summary.filter(x=>(!reg||ZERO_DATA.roster.some(r=>r.arm===x.arm&&r.regional===reg))&&(!arm||x.arm===arm));
- z$('armCount').textContent=visibleArms.filter(x=>rows.some(r=>r.arm===x.arm)).length;
- z$('armTotalBadge').textContent=zfmt(zero)+' SA';
- z$('rowBadge').textContent=zfmt(zero)+' records';
- z$('showing').textContent=`Showing ${zfmt(zero)} of ${zfmt(ZERO_DATA.rows.length)} SA`;
- const max=Math.max(1,...visibleArms.map(x=>x.zero));
- z$('armList').innerHTML=visibleArms.map(x=>{
-   const count=rows.filter(r=>r.arm===x.arm).length;
-   const armRoster=ZERO_DATA.roster.filter(r=>(!reg||r.regional===reg)&&r.arm===x.arm).length;
-   const pct=max?count/max*100:0;
-   return `<div class="arm-row ${selectedNoSelloutArm===x.arm?'selected':''}" data-arm="${zesc(x.arm)}"><div class="arm-meta"><span class="arm-name">${zesc(x.arm)}</span><span class="arm-count">${zfmt(count)} / ${zfmt(armRoster)} SA</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
- }).join('')||'<div class="empty">Tidak ada data untuk filter ini.</div>';
- document.querySelectorAll('.arm-row').forEach(el=>el.addEventListener('click',()=>{z$('armFilter').value=el.dataset.arm;selectedNoSelloutArm=el.dataset.arm;renderNoSellout()}));
- z$('detailBody').innerHTML=rows.sort((a,b)=>a.arm.localeCompare(b.arm)||a.name.localeCompare(b.name)).map(x=>`<tr><td class="person">${zesc(x.name)}</td><td class="code">${zesc(x.code)}</td><td>${zesc(x.regional)}</td><td>${zesc(x.arm)}</td><td><div class="person">${zesc(x.store)}</div><div class="code">${zesc(x.storeCode)}</div></td><td class="sozero">${zfmt(x.so)} unit</td></tr>`).join('')||'<tr><td colspan="6" class="empty">Tidak ada SA No Sell-Out yang cocok.</td></tr>';
+ z$('zeroSA').textContent=zfmt(count);
+ z$('rate').textContent=(totalRoster?count/totalRoster*100:0).toFixed(1)+'%';
+ z$('categoryFoot').textContent='Achievement Rate '+category.label;
+ z$('armCount').textContent=zfmt(arms.length);
+ z$('armTotalBadge').textContent=zfmt(count)+' SA';
+ z$('rowBadge').textContent=zfmt(count)+' records';
+ z$('showing').textContent=`Showing ${zfmt(count)} of ${zfmt(rosterFiltered.length)} SA`;
+ const grouped=new Map();
+ rows.forEach(x=>{const key=x.arm||'UNMAPPED';grouped.set(key,(grouped.get(key)||0)+1);});
+ const max=Math.max(1,...grouped.values());
+ z$('armList').innerHTML=arms.map(name=>{
+   const n=grouped.get(name)||0, armRoster=rosterFiltered.filter(x=>(x.arm||'UNMAPPED')===name).length;
+   const pct=n/max*100;
+   return `<div class="arm-row ${selectedNoSelloutArm===name?'selected':''}" data-arm="${zesc(name)}"><div class="arm-meta"><span class="arm-name">${zesc(name)}</span><span class="arm-count">${zfmt(n)} / ${zfmt(armRoster)} SA</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div></div>`;
+ }).join('')||'<div class="empty">Tidak ada SA pada kategori ini untuk filter yang dipilih.</div>';
+ document.querySelectorAll('.arm-row').forEach(el=>el.addEventListener('click',()=>{
+   const chosen=el.dataset.arm;
+   selectedNoSelloutArm=selectedNoSelloutArm===chosen?'':chosen;
+   z$('armFilter').value=selectedNoSelloutArm;
+   renderNoSellout();
+ }));
+ const detail=arm?rows.filter(x=>x.arm===arm):rows;
+ z$('detailBody').innerHTML=detail.slice().sort((a,b)=>(a.arm||'').localeCompare(b.arm||'')||a.name.localeCompare(b.name)).map(x=>{
+   const rate=achievementOf(x);
+   return `<tr><td class="person">${zesc(x.name)}</td><td class="code">${zesc(x.code)}</td><td>${zesc(x.regional)}</td><td>${zesc(x.arm)}</td><td><div class="person">${zesc(x.store)}</div><div class="code">${zesc(x.storeCode)}</div></td><td>${zfmt(x.so)} unit</td><td>${zfmt(x.target)}</td><td class="sozero">${rate.toFixed(1)}%</td></tr>`;
+ }).join('')||'<tr><td colspan="8" class="empty">Tidak ada SA yang cocok.</td></tr>';
 }
 function zesc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 initNoSellout();
-function showNoSellout(){activeRegion=null;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('zeroView').classList.add('active');document.getElementById('navNational').classList.remove('active');document.getElementById('navZero').classList.add('active');document.querySelectorAll('.region-nav button').forEach(b=>b.classList.remove('active'));document.getElementById('pageTitle').textContent='SA No Sell-Out by ARM Name';document.getElementById('pageSubtitle').textContent='Monitoring Sales Advisor dengan Actual Sell-Out 0 unit';document.getElementById('backBtn').style.display='none';}
+function showNoSellout(){activeRegion=null;document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById('zeroView').classList.add('active');document.getElementById('navNational').classList.remove('active');document.getElementById('navZero').classList.add('active');document.querySelectorAll('.region-nav button').forEach(b=>b.classList.remove('active'));document.getElementById('pageTitle').textContent='Achievement Rate Distribution';document.getElementById('pageSubtitle').textContent='SA Achievement Rate by ARM Name';document.getElementById('backBtn').style.display='none';}
 initNoSellout();
 </script></body></html>
