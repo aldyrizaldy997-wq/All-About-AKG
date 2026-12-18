@@ -4,7 +4,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
 <style>
 :root{--navy:#142542;--navy2:#0e1d36;--blue:#1768c5;--blue2:#2d8cf0;--ink:#142947;--muted:#718096;--line:#dce5f1;--bg:#eef4fc;--card:#fff;--green:#0e9f6e;--orange:#f39a1d;--red:#e45757;--shadow:0 8px 24px rgba(20,45,82,.08)}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}body{overflow:hidden}.app{height:100vh;display:flex;overflow:hidden}.sidebar{width:220px;flex:0 0 220px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#e8f0fc;padding:22px 14px;display:flex;flex-direction:column;gap:18px;overflow:auto}.brand{font-size:29px;font-weight:900;color:#ffd21c;letter-spacing:-1.5px;padding:2px 13px 6px}.side-label{font-size:9px;letter-spacing:1.6px;color:#8ea6c7;font-weight:800;padding:0 13px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d9e5f6;border-radius:11px;padding:10px 12px;text-align:left;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:10px}.nav button:hover,.nav button.active{background:linear-gradient(110deg,#287cf2,#1763d5);color:#fff;box-shadow:0 7px 16px #061c4938}.nav button .ico{width:18px;text-align:center;font-size:15px}.region-nav{display:grid;gap:5px}.region-nav button{background:#ffffff0b;border:1px solid #ffffff12;color:#d9e5f6;border-radius:9px;text-align:left;padding:9px 11px;font-size:11px;font-weight:700;cursor:pointer}.region-nav button:hover,.region-nav button.active{background:#ffffff1c;border-color:#70aaff;color:#fff}.side-foot{margin-top:auto;padding:12px;color:#ffd21c;font-size:12px;font-style:italic;font-weight:800}.main{min-width:0;flex:1;height:100vh;padding:16px 18px;display:flex;flex-direction:column;gap:11px;overflow:hidden}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}.title-wrap{display:flex;align-items:center;gap:12px}.title-icon{width:38px;height:38px;border-radius:12px;background:#dbeafe;color:var(--blue);display:grid;place-items:center;font-size:21px}.title-wrap h1{font-size:21px;line-height:1.1;margin:0 0 4px;letter-spacing:-.5px}.title-wrap p{font-size:11px;color:var(--muted);margin:0;font-weight:600}.top-actions{display:flex;gap:8px;align-items:center}.period{border:1px solid var(--line);background:#fff;border-radius:22px;padding:9px 13px;font-size:11px;font-weight:800;color:#435978}.back-btn{border:0;background:var(--navy);color:#fff;padding:9px 13px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}.view{display:none;min-height:0;flex:1;flex-direction:column;gap:11px;overflow:hidden}.view.active{display:flex}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;flex:0 0 auto}.kpi{border-radius:14px;padding:13px 15px;color:white;display:flex;justify-content:space-between;align-items:center;min-height:78px;box-shadow:var(--shadow);overflow:hidden}.kpi.blue{background:linear-gradient(115deg,#2196ec,#0751c3)}.kpi.purple{background:linear-gradient(115deg,#a24bcb,#4332bf)}.kpi.green{background:linear-gradient(115deg,#09ad62,#078aa9)}.kpi.orange{background:linear-gradient(115deg,#ff9700,#f8b51c)}.kpi-label{font-size:11px;font-weight:750;opacity:.96}.kpi-value{font-size:25px;font-weight:900;margin-top:5px;letter-spacing:-.5px}.kpi small{font-size:9px;opacity:.86}.kpi-icon{font-size:30px;opacity:.65}.row-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.9fr);gap:11px;min-height:0;flex:1}.row-bottom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:11px;min-height:0;flex:1}.panel{background:#fff;border:1px solid #e5ebf4;border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex:0 0 auto}.panel-head h2{font-size:12px;margin:0;font-weight:850}.panel-head span{font-size:10px;color:var(--muted)}.chart-box{position:relative;flex:1;min-height:100px}.chart-box canvas{width:100%!important;height:100%!important}.table-wrap{overflow:auto;min-height:0;flex:1}table{border-collapse:collapse;width:100%;font-size:10px;white-space:nowrap}th{background:#174a8e;color:white;padding:7px 8px;text-align:left;font-weight:750;position:sticky;top:0}td{padding:6px 8px;border-bottom:1px solid #e8eef6;background:#fff}tbody tr:nth-child(even) td{background:#f6f9fd}tbody tr:hover td{background:#eaf3ff}.right{text-align:right}.good{color:#07885d;font-weight:800}.bad{color:#d94a4a;font-weight:800}.muted{color:var(--muted)}.region-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.region-card{border:1px solid #e0e8f3;background:#fff;border-radius:13px;padding:11px;text-align:left;cursor:pointer;box-shadow:var(--shadow);min-width:0}.region-card:hover{border-color:#4b96ec;transform:translateY(-1px)}.region-card strong{display:block;font-size:11px;color:var(--ink);margin-bottom:7px}.region-card b{font-size:20px;color:var(--blue)}.region-card small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.overview-note{font-size:10px;color:var(--muted);margin:0}.region-intro{display:flex;align-items:center;justify-content:space-between;gap:10px}.region-intro .rsm{font-size:10px;color:var(--muted);font-weight:700}.detail-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:11px;min-height:0;flex:1}.detail-grid.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.detail-grid .panel{min-height:0}.pill{font-size:9px;font-weight:800;background:#edf5ff;color:#2365ad;border-radius:20px;padding:5px 8px}.mobile-menu{display:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}body{overflow:hidden}.app{height:100vh;display:flex;overflow:hidden}.sidebar{width:220px;flex:0 0 220px;background:linear-gradient(180deg,var(--navy),var(--navy2));color:#e8f0fc;padding:22px 14px;display:flex;flex-direction:column;gap:18px;overflow:auto}.brand{font-size:29px;font-weight:900;color:#ffd21c;letter-spacing:-1.5px;padding:2px 13px 6px}.side-label{font-size:9px;letter-spacing:1.6px;color:#8ea6c7;font-weight:800;padding:0 13px}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#d9e5f6;border-radius:11px;padding:10px 12px;text-align:left;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:10px}.nav button:hover,.nav button.active{background:linear-gradient(110deg,#287cf2,#1763d5);color:#fff;box-shadow:0 7px 16px #061c4938}.nav button .ico{width:18px;text-align:center;font-size:15px}.region-nav{display:grid;gap:5px}.region-nav button{background:#ffffff0b;border:1px solid #ffffff12;color:#d9e5f6;border-radius:9px;text-align:left;padding:9px 11px;font-size:11px;font-weight:700;cursor:pointer}.region-nav button:hover,.region-nav button.active{background:#ffffff1c;border-color:#70aaff;color:#fff}.side-foot{margin-top:auto;padding:12px;color:#ffd21c;font-size:12px;font-style:italic;font-weight:800}.main{min-width:0;flex:1;height:100vh;padding:16px 18px;display:flex;flex-direction:column;gap:11px;overflow:hidden}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}.title-wrap{display:flex;align-items:center;gap:12px}.title-icon{width:38px;height:38px;border-radius:12px;background:#dbeafe;color:var(--blue);display:grid;place-items:center;font-size:21px}.title-wrap h1{font-size:21px;line-height:1.1;margin:0 0 4px;letter-spacing:-.5px}.title-wrap p{font-size:11px;color:var(--muted);margin:0;font-weight:600}.top-actions{display:flex;gap:8px;align-items:center}.period{border:1px solid var(--line);background:#fff;border-radius:22px;padding:9px 13px;font-size:11px;font-weight:800;color:#435978}.back-btn{border:0;background:var(--navy);color:#fff;padding:9px 13px;border-radius:20px;font-size:11px;font-weight:800;cursor:pointer}.view{display:none;min-height:0;flex:1;flex-direction:column;gap:11px;overflow:hidden}.view.active{display:flex}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;flex:0 0 auto}.kpi{border-radius:14px;padding:13px 15px;color:white;display:flex;justify-content:space-between;align-items:center;min-height:78px;box-shadow:var(--shadow);overflow:hidden}.kpi.blue{background:linear-gradient(115deg,#2196ec,#0751c3)}.kpi.purple{background:linear-gradient(115deg,#a24bcb,#4332bf)}.kpi.green{background:linear-gradient(115deg,#09ad62,#078aa9)}.kpi.orange{background:linear-gradient(115deg,#ff9700,#f8b51c)}.kpi-label{font-size:11px;font-weight:750;opacity:.96}.kpi-value{font-size:25px;font-weight:900;margin-top:5px;letter-spacing:-.5px}.kpi small{font-size:9px;opacity:.86}.kpi-icon{font-size:30px;opacity:.65}.row-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.9fr);gap:11px;min-height:0;flex:1}.row-bottom{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:11px;min-height:0;flex:1}.panel{background:#fff;border:1px solid #e5ebf4;border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);min-width:0;min-height:0;display:flex;flex-direction:column;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px;flex:0 0 auto}.panel-head h2{font-size:12px;margin:0;font-weight:850}.export-btn{border:1px solid #cfe0f5;background:#f2f7ff;color:#185ca8;border-radius:8px;padding:6px 9px;font-size:10px;font-weight:800;cursor:pointer;white-space:nowrap}.export-btn:hover{background:#e4f0ff;border-color:#8db9ec}#zeroView .export-btn{flex:0 0 auto}.panel-head span{font-size:10px;color:var(--muted)}.chart-box{position:relative;flex:1;min-height:100px}.chart-box canvas{width:100%!important;height:100%!important}.table-wrap{overflow:auto;min-height:0;flex:1}table{border-collapse:collapse;width:100%;font-size:10px;white-space:nowrap}th{background:#174a8e;color:white;padding:7px 8px;text-align:left;font-weight:750;position:sticky;top:0}td{padding:6px 8px;border-bottom:1px solid #e8eef6;background:#fff}tbody tr:nth-child(even) td{background:#f6f9fd}tbody tr:hover td{background:#eaf3ff}.right{text-align:right}.good{color:#07885d;font-weight:800}.bad{color:#d94a4a;font-weight:800}.muted{color:var(--muted)}.region-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.region-card{border:1px solid #e0e8f3;background:#fff;border-radius:13px;padding:11px;text-align:left;cursor:pointer;box-shadow:var(--shadow);min-width:0}.region-card:hover{border-color:#4b96ec;transform:translateY(-1px)}.region-card strong{display:block;font-size:11px;color:var(--ink);margin-bottom:7px}.region-card b{font-size:20px;color:var(--blue)}.region-card small{display:block;font-size:9px;color:var(--muted);margin-top:3px}.overview-note{font-size:10px;color:var(--muted);margin:0}.region-intro{display:flex;align-items:center;justify-content:space-between;gap:10px}.region-intro .rsm{font-size:10px;color:var(--muted);font-weight:700}.detail-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:11px;min-height:0;flex:1}.detail-grid.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.detail-grid .panel{min-height:0}.pill{font-size:9px;font-weight:800;background:#edf5ff;color:#2365ad;border-radius:20px;padding:5px 8px}.mobile-menu{display:none}
 .admin-btn{border:0;background:#ffd21c;color:#172b4d;padding:9px 13px;border-radius:20px;font-size:11px;font-weight:900;cursor:pointer}.modal-backdrop{display:none;position:fixed;inset:0;background:#07162dcc;z-index:1000;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.admin-modal{background:#fff;border-radius:16px;width:min(480px,100%);padding:20px;box-shadow:0 20px 60px #0005}.admin-modal h2{margin:0 0 6px;font-size:18px}.admin-modal p{font-size:12px;color:#718096;line-height:1.5}.admin-modal label{display:block;font-size:11px;font-weight:800;margin:13px 0 6px}.admin-modal input{width:100%;padding:11px;border:1px solid #dce5f1;border-radius:9px;font:inherit;font-size:12px}.admin-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}.admin-actions button{border:0;border-radius:9px;padding:10px 14px;font-weight:800;cursor:pointer}.admin-primary{background:#1768c5;color:#fff}.admin-secondary{background:#edf2f8;color:#30445f}.admin-status{font-size:11px;margin-top:10px;min-height:16px;color:#1768c5}
 @media(max-width:1100px){.sidebar{width:185px;flex-basis:185px}.main{padding:13px}.kpi-value{font-size:22px}.row-bottom{grid-template-columns:1fr 1fr}.row-bottom .panel:last-child{display:none}.detail-grid{grid-template-columns:1fr 1fr}.detail-grid .panel:last-child{display:none}}
 @media(max-width:760px){body{overflow:auto}.app{height:auto;min-height:100vh;display:block;overflow:visible}.sidebar{width:100%;height:auto;padding:10px 12px;display:block;overflow:visible}.brand{font-size:22px;padding:0 4px 9px}.side-label{display:none}.nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:7px}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav button .ico{width:auto}.region-nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:2px}.region-nav button{white-space:nowrap;padding:7px 10px}.side-foot{display:none}.main{height:auto;min-height:calc(100vh - 112px);padding:12px;overflow:visible}.topbar{align-items:flex-start}.title-wrap h1{font-size:18px}.title-icon{width:34px;height:34px}.period{display:none}.view{overflow:visible;flex:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.kpi{min-height:78px;padding:11px}.kpi-value{font-size:22px}.kpi-icon{font-size:24px}.row-main,.row-bottom,.detail-grid,.detail-grid.two{grid-template-columns:1fr;flex:none}.row-main .panel,.row-bottom .panel,.detail-grid .panel{min-height:220px}.row-bottom .panel:last-child,.detail-grid .panel:last-child{display:flex}.region-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.region-card:last-child{grid-column:span 2}.chart-box{min-height:170px}.table-wrap{max-height:260px}.region-intro{align-items:flex-start;flex-direction:column}}
@@ -56,7 +56,8 @@
   #zeroView .tablewrap{overflow-x:auto;overflow-y:visible;flex:none;max-height:none;}
 }
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>\n</head><body>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>\n</head><body>
 <div class="app">
 <aside class="sidebar"><div class="brand">realme</div><div class="side-label">PERFORMANCE WORKSPACE</div>
 <nav class="nav"><button id="navNational" class="active" onclick="showNational()"><span class="ico">⌂</span>National Overview</button><button id="navZero" onclick="showNoSellout()"><span class="ico">◎</span>Achievement Rate Distribution</button></nav>
@@ -73,9 +74,9 @@
 <div><div class="panel-head"><h2>Choose a regional workspace</h2><span>Click a region to open its dedicated dashboard</span></div><div class="region-cards" id="regionCards"></div></div>
 <div class="row-main">
 <div class="panel"><div class="panel-head"><h2>Regional Sell-Out Performance</h2><span>SO SA MTD by region</span></div><div class="chart-box"><canvas id="nationalBar"></canvas></div></div>
-<div class="panel"><div class="panel-head"><h2>Achievement Rate Distribution</h2><span>SA population</span></div><div class="table-wrap"><table id="achievementTable"></table></div></div>
+<div class="panel"><div class="panel-head"><h2>Achievement Rate Distribution</h2><div style="display:flex;align-items:center;gap:8px"><span>SA population</span><button class="export-btn" onclick="exportTableToExcel('achievementTable','Achievement_Rate_Distribution')">↓ Excel</button></div></div><div class="table-wrap"><table id="achievementTable"></table></div></div>
 </div>
-<div class="panel" style="flex:0 0 155px"><div class="panel-head"><h2>National Regional Scorecard</h2><span>Summary from DASHBOARD DATA</span></div><div class="table-wrap"><table id="nationalTable"></table></div></div>
+<div class="panel" style="flex:0 0 155px"><div class="panel-head"><h2>National Regional Scorecard</h2><div style="display:flex;align-items:center;gap:8px"><span>Summary from DASHBOARD DATA</span><button class="export-btn" onclick="exportTableToExcel('nationalTable','National_Regional_Scorecard')">↓ Excel</button></div></div><div class="table-wrap"><table id="nationalTable"></table></div></div>
 </section>
 <section class="view" id="regionalView">
 <div class="region-intro"><div><span class="pill" id="regionPill">REGIONAL PERFORMANCE</span><div class="rsm" id="regionRsm"></div></div><p class="overview-note" id="regionSummaryNote">Dedicated regional workspace · December 2026</p></div>
@@ -91,8 +92,8 @@
 <div class="panel"><div class="panel-head"><h2 id="chartThreeTitle">Top Cities</h2><span>Raw SA MTD</span></div><div class="chart-box"><canvas id="regionChartThree"></canvas></div></div>
 </div>
 <div class="row-bottom" id="regionalTables">
-<div class="panel"><div class="panel-head"><h2 id="tableOneTitle">Top SA Performance</h2><span>SA roster</span></div><div class="table-wrap"><table id="regionTableOne"></table></div></div>
-<div class="panel"><div class="panel-head"><h2 id="tableTwoTitle">Top DSA Performance</h2><span>DSA roster</span></div><div class="table-wrap"><table id="regionTableTwo"></table></div></div>
+<div class="panel"><div class="panel-head"><h2 id="tableOneTitle">Top SA Performance</h2><button class="export-btn" onclick="exportTableToExcel('regionTableOne','Regional_Top_SA')">↓ Excel</button></div><div class="table-wrap"><table id="regionTableOne"></table></div></div>
+<div class="panel"><div class="panel-head"><h2 id="tableTwoTitle">Top DSA Performance</h2><button class="export-btn" onclick="exportTableToExcel('regionTableTwo','Regional_Top_DSA')">↓ Excel</button></div><div class="table-wrap"><table id="regionTableTwo"></table></div></div>
 <div class="panel"><div class="panel-head"><h2 id="tableThreeTitle">Regional Footprint</h2><span>Store / dealer</span></div><div class="chart-box"><canvas id="regionChartFour"></canvas></div></div>
 </div>
 </section>
@@ -122,8 +123,8 @@
       <div class="arm-list" id="armList"></div>
     </div>
     <div class="card">
-      <div class="cardhead"><div><h2>SA Achievement Rate Detail</h2><p>Daftar SA sesuai kategori Achievement Rate yang dipilih.</p></div><span class="badge" id="rowBadge">— records</span></div>
-      <div class="tablewrap"><table><thead><tr><th>SA NAME</th><th>PERSONAL CODE</th><th>REGIONAL</th><th>ARM NAME</th><th>STORE</th><th>ACTUAL</th><th>TARGET</th><th>ACHIEVEMENT</th></tr></thead><tbody id="detailBody"></tbody></table></div>
+      <div class="cardhead"><div><h2>SA Achievement Rate Detail</h2><p>Daftar SA sesuai kategori Achievement Rate yang dipilih.</p></div><div style="display:flex;align-items:center;gap:8px"><span class="badge" id="rowBadge">— records</span><button class="export-btn" onclick="exportTableToExcel('detailTable','SA_Achievement_Filtered')">↓ Download Excel</button></div></div>
+      <div class="tablewrap"><table id="detailTable"><thead><tr><th>SA NAME</th><th>PERSONAL CODE</th><th>REGIONAL</th><th>ARM NAME</th><th>STORE</th><th>ACTUAL</th><th>TARGET</th><th>ACHIEVEMENT</th></tr></thead><tbody id="detailBody"></tbody></table></div>
       <div class="tablefoot"><span id="showing">—</span><span>Sorted by ARM Name</span></div>
     </div>
   </section>
@@ -575,6 +576,102 @@ function renderNoSellout(){
    const rate=achievementOf(x);
    return `<tr><td class="person">${zesc(x.name)}</td><td class="code">${zesc(x.code)}</td><td>${zesc(x.regional)}</td><td>${zesc(x.arm)}</td><td><div class="person">${zesc(x.store)}</div><div class="code">${zesc(x.storeCode)}</div></td><td>${zfmt(x.so)} unit</td><td>${zfmt(x.target)}</td><td class="sozero">${rate.toFixed(1)}%</td></tr>`;
  }).join('')||'<tr><td colspan="8" class="empty">Tidak ada SA yang cocok.</td></tr>';
+}
+async function exportTableToExcel(tableId, baseName){
+  const table=document.getElementById(tableId);
+  if(!table || !table.querySelector('tr')){alert('Belum ada data tabel untuk diunduh.');return;}
+  if(typeof ExcelJS==='undefined'){alert('Komponen format Excel belum termuat. Pastikan internet aktif, lalu refresh halaman.');return;}
+
+  // Read only the rows currently rendered in the dashboard table, so the
+  // exported workbook always follows the filters currently applied.
+  const rowEls=[...table.querySelectorAll('tr')];
+  const matrix=rowEls.map(tr=>[...tr.querySelectorAll('th,td')].map(cell=>cell.innerText.replace(/\s+/g,' ').trim()));
+  const nonEmpty=matrix.filter(row=>row.some(v=>v!==''));
+  if(!nonEmpty.length){alert('Tidak ada data untuk diunduh.');return;}
+  const headers=nonEmpty[0];
+  const dataRows=nonEmpty.slice(1);
+  const workbook=new ExcelJS.Workbook();
+  workbook.creator='All About SA AKG';
+  workbook.subject='Filtered dashboard export';
+  workbook.title=baseName||'Dashboard Data';
+  workbook.created=new Date();
+  const ws=workbook.addWorksheet('Filtered Data',{views:[{state:'frozen',ySplit:4}]});
+  const colCount=Math.max(1,headers.length);
+  const period=(document.getElementById('periodBadge')?.textContent||'').trim();
+  const region=(activeRegion||'All Region').trim();
+  const title=(baseName||'Dashboard Data').replace(/_/g,' ');
+
+  ws.mergeCells(1,1,1,colCount);
+  const titleCell=ws.getCell(1,1);
+  titleCell.value=title;
+  titleCell.font={name:'Aptos Display',size:16,bold:true,color:{argb:'FFFFFFFF'}};
+  titleCell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF142542'}};
+  titleCell.alignment={vertical:'middle',horizontal:'left',indent:1};
+  ws.getRow(1).height=34;
+
+  ws.mergeCells(2,1,2,colCount);
+  const meta=ws.getCell(2,1);
+  meta.value=`Period: ${period||'As displayed'}   |   Regional: ${region}   |   Exported: ${new Date().toLocaleString('id-ID')}`;
+  meta.font={name:'Aptos',size:10,color:{argb:'FF52647D'},italic:true};
+  meta.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF1F5FA'}};
+  meta.alignment={vertical:'middle',horizontal:'left',indent:1};
+  ws.getRow(2).height=23;
+  ws.getRow(3).height=9;
+
+  const headerRow=ws.getRow(4);
+  headers.forEach((h,i)=>{
+    const c=headerRow.getCell(i+1); c.value=h;
+    c.font={name:'Aptos',size:10,bold:true,color:{argb:'FFFFFFFF'}};
+    c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF174A8E'}};
+    c.alignment={vertical:'middle',horizontal:'center',wrapText:true};
+    c.border={top:{style:'thin',color:{argb:'FF174A8E'}},bottom:{style:'medium',color:{argb:'FF0E2F5A'}},left:{style:'thin',color:{argb:'FFD7E2F0'}},right:{style:'thin',color:{argb:'FFD7E2F0'}}};
+  });
+  headerRow.height=30;
+
+  dataRows.forEach((row,ri)=>{
+    const excelRow=ws.getRow(ri+5);
+    headers.forEach((_,ci)=>{
+      const raw=row[ci]??'';
+      const trimmed=String(raw).trim();
+      const isNumeric=trimmed!=='' && /^-?\d+(?:[.,]\d+)?$/.test(trimmed.replace(/\s/g,''));
+      const value=isNumeric?Number(trimmed.replace(/\./g,'').replace(',','.')):raw;
+      const cell=excelRow.getCell(ci+1); cell.value=value;
+      cell.font={name:'Aptos',size:10,color:{argb:'FF26364D'}};
+      cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:ri%2===0?'FFFFFFFF':'FFF3F7FC'}};
+      cell.alignment={vertical:'middle',horizontal:isNumeric?'right':'left',wrapText:false,indent:1};
+      cell.border={bottom:{style:'hair',color:{argb:'FFDCE5F1'}},left:{style:'hair',color:{argb:'FFE8EEF6'}},right:{style:'hair',color:{argb:'FFE8EEF6'}}};
+      if(isNumeric) cell.numFmt='#,##0.##';
+    });
+    excelRow.height=23;
+  });
+
+  // Dashboard-like spacing and practical widths; cap long columns to avoid
+  // extremely wide worksheets while keeping names and stores readable.
+  for(let ci=0;ci<colCount;ci++){
+    const header=String(headers[ci]||'');
+    let maxLen=header.length;
+    for(const row of dataRows) maxLen=Math.max(maxLen,String(row[ci]??'').length);
+    const lower=header.toLowerCase();
+    let width=Math.max(13,Math.min(34,maxLen+4));
+    if(/name|store|regional|arm/.test(lower)) width=Math.max(width,22);
+    if(/personal code|code/.test(lower)) width=Math.max(16,Math.min(22,width));
+    if(/achievement|rate|percent|\%/.test(lower)) width=Math.max(16,Math.min(20,width));
+    if(/actual|target|sell.?out|unit|so/.test(lower)) width=Math.max(15,Math.min(19,width));
+    ws.getColumn(ci+1).width=width;
+  }
+  if(dataRows.length) ws.autoFilter={from:{row:4,column:1},to:{row:4+dataRows.length,column:colCount}};
+  ws.pageSetup={orientation:'landscape',fitToPage:true,fitToWidth:1,fitToHeight:0,paperSize:9,margins:{left:0.25,right:0.25,top:0.5,bottom:0.5,header:0.2,footer:0.2}};
+  ws.headerFooter.oddFooter='&LAll About SA AKG&CPage &P of &N&RInternal Dashboard Export';
+
+  const periodSlug=(period||'').replace(/[^A-Za-z0-9_-]+/g,'_');
+  const regionSlug=region.replace(/[^A-Za-z0-9_-]+/g,'_');
+  const suffix=[regionSlug,periodSlug].filter(Boolean).join('_');
+  const filename=(baseName||'Dashboard_Data')+(suffix?'_'+suffix:'')+'.xlsx';
+  const buffer=await workbook.xlsx.writeBuffer();
+  const blob=new Blob([buffer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  const url=URL.createObjectURL(blob); const a=document.createElement('a');
+  a.href=url; a.download=filename; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function zesc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 initNoSellout();
