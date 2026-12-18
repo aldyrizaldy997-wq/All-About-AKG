@@ -313,6 +313,26 @@ function aggregateWorkbook(book){
     const summaryMap=new Map();all.forEach(x=>{const a=x.arm||'UNMAPPED';if(!summaryMap.has(a))summaryMap.set(a,{arm:a,zero:0,total:0});const v=summaryMap.get(a);v.total++;if(x.so===0)v.zero++;});
     return {summary:[...summaryMap.values()].sort((a,b)=>b.zero-a.zero),roster:all,rows:all.filter(x=>x.so===0).map(x=>({code:x.code,name:x.name,storeCode:x.storeCode,store:x.store,regional:x.regional,arm:x.arm,so:0}))};
   }
+  // Keep the National Achievement Rate Distribution synchronized with
+  // the exact same per-SA calculation used in the SA detail view.
+  const achievementRoster = buildZero([], true).roster;
+  const achievementBands = [
+    {label:'0%', test:p=>p===0, color:'#2563eb'},
+    {label:'1%–50%', test:p=>p>0&&p<=50, color:'#75b8f2'},
+    {label:'51%–80%', test:p=>p>50&&p<=80, color:'#f6ad55'},
+    {label:'81%–99%', test:p=>p>80&&p<100, color:'#16a36a'},
+    {label:'≥100%', test:p=>p>=100, color:'#8738b8'}
+  ];
+  nat.achievement = achievementBands.map(band => ({
+    label:band.label,
+    value:achievementRoster.filter(x=>{
+      const actual=Number(x.so)||0, target=Number(x.target)||0;
+      const rate=target>0 ? (actual/target)*100 : (actual>0 ? 100 : 0);
+      return band.test(rate);
+    }).length,
+    color:band.color
+  }));
+
   function buildRegions(tx, useCurrentRoster){
     const out={};
     regionNames.forEach((region,idx)=>{
@@ -489,7 +509,13 @@ const achievementCategories=[
   {label:'81%–99%',test:p=>p>80&&p<100},
   {label:'≥100%',test:p=>p>=100}
 ];
-function achievementOf(x){return Number(x.target)>0?(Number(x.so||0)/Number(x.target))*100:0;}
+function achievementOf(x){
+  const actual=Number(x.so)||0;
+  const target=Number(x.target)||0;
+  // Actual > 0 with no target is treated as achieved (100%), not 0%.
+  if(target<=0) return actual>0 ? 100 : 0;
+  return (actual/target)*100;
+}
 function selectedCategory(){return achievementCategories.find(x=>x.label===z$('categoryFilter').value)||achievementCategories[0];}
 function initNoSellout(){
   const regSel=z$('regionalFilter'), armSel=z$('armFilter'), catSel=z$('categoryFilter');
